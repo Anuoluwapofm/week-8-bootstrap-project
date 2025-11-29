@@ -1,0 +1,169 @@
+/* 1. Body: Use Flexbox to Center Content Vertically and Horizontally */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+
+  /* Centering Rules */
+  display: flex; /* Enable flex container */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  min-height: 100vh; /* Ensure body takes full viewport height */
+  margin: 0; /* Remove default body margin */
+}
+
+/* Heading Styling */
+h1,
+h2 {
+  text-align: center;
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+/* 2. Form Container (The Box) */
+form {
+  max-width: 400px; /* Reduced width */
+  width: 90%; /* Added relative width for smaller screens */
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Styling Labels and Inputs to Stack Vertically */
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 16px;
+  /* --- NEW: Add smooth transition for border and shadow effects --- */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* --- NEW: Input Focus State for Smooth Highlight --- */
+input:focus,
+textarea:focus {
+  /* Use the same color as the button/country code for brand consistency */
+  border-color: rebeccapurple;
+  /* Add a subtle shadow using the primary color */
+  box-shadow: 0 0 8px rgba(102, 51, 153, 0.3);
+  outline: none; /* Remove default browser outline */
+}
+
+/* 4. Split Phone Number Input Styling */
+.phone-input-group {
+  display: flex; /* Makes the two boxes sit side-by-side */
+  align-items: stretch;
+  width: 100%;
+}
+
+.country-code {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-right: none; /* Remove border between the two sections */
+  border-radius: 4px 0 0 4px; /* Only round the left corners */
+  background-color: rebeccapurple;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px; /* Fixed width for the country code box */
+  flex-shrink: 0;
+}
+
+/* Ensure the main input field takes the rest of the space */
+.phone-input-group input[type="tel"] {
+  flex-grow: 1;
+  width: auto; /* Override 100% width rule */
+  border-radius: 0 4px 4px 0; /* Only round the right corners */
+}
+
+/* 5. Button Centering and Styling */
+.button-container {
+  text-align: center;
+  margin-top: 25px;
+}
+
+button[type="submit"] {
+  background-color: rebeccapurple;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  width: 100%; /* Make button full width for better mobile experience */
+
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #45a049;
+}
+
+/* --- 6. Responsiveness (Media Queries) --- */
+
+/* Adjusts layout for screens smaller than 550px (most smartphones) */
+@media (max-width: 550px) {
+  /* Adjust body padding for better spacing on tiny screens */
+  body {
+    /* Reintroducing minimal padding on the body to prevent content from touching the screen edges */
+    padding: 10px;
+  }
+
+  /* Make the form container less wide on small screens if needed, and reduce padding */
+  form {
+    width: 100%; /* Take full width minus the body padding */
+    padding: 20px 15px; /* Reduce vertical and horizontal padding */
+    max-width: none; /* Allows the form to take up the space needed */
+    box-shadow: none; /* Optional: Remove shadow on mobile for a cleaner look */
+    border-radius: 0; /* Optional: Remove rounding on the screen edges */
+  }
+
+  /* Reduce heading size for smaller displays */
+  h1 {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  /* Standardize input padding */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    padding: 8px; /* Slightly smaller padding for a compact look */
+    font-size: 5px;
+  }
+
+  .country-code {
+    padding: 6px;
+    width: 20px; /* Slightly reduce the fixed width of the country code box */
+    font-size: 15px;
+  }
+
+  /* Adjust button size for mobile */
+  button[type="submit"] {
+    padding: 10px 15px;
+    font-size: 16px;
+  }
+}
